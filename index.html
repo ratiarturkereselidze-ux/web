@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solární carporty ZK Holding — parkujte pod vlastní elektrárnou</title>
+<meta name="description" content="Solární carporty ZK Holding: hliníkové a ocelové přístřešky s fotovoltaikou pro 2–3 auta i celá parkoviště. Konstrukce, panely a doprava v ceně.">
+<style>
+  :root{
+    --ink:#14213a;          /* hlavní text - tmavě modrá */
+    --ink-soft:#4a5670;     /* sekundární text */
+    --paper:#ffffff;        /* podklad */
+    --mist:#f3f6fb;         /* světlá sekce */
+    --mist-2:#e9eff7;       /* o něco tmavší */
+    --line:#e2e8f2;         /* linky */
+    --sky:#228fcd;          /* primární akcent (dle loga) */
+    --sky-deep:#1b73a6;
+    --sky-mist:#e6f2fb;     /* světlé pozadí akcentu */
+    --navy:#14213a;
+    --navy-deep:#0e1830;
+    --amber:#f5a623;
+    --green:#2e9e6b;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Helvetica,Arial,sans-serif;
+    color:var(--ink);background:var(--paper);line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{display:block;max-width:100%}
+  a{color:inherit}
+
+  .wrap{max-width:1220px;margin:0 auto;padding:0 24px}
+  .sec{padding:104px 0}
+  .sec--mist{background:var(--mist)}
+  .sec--navy{background:linear-gradient(165deg,var(--navy) 0%,var(--navy-deep) 100%);color:#fff}
+  .sec-label{
+    display:inline-block;font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--sky);margin-bottom:16px;
+  }
+  h1{font-size:clamp(38px,6vw,66px);font-weight:700;letter-spacing:-.025em;line-height:1.04}
+  h2{font-size:clamp(30px,4vw,46px);font-weight:700;letter-spacing:-.02em;line-height:1.12;margin-bottom:16px}
+  h3{font-size:19px;font-weight:650;letter-spacing:-.01em}
+  .lead{font-size:19px;color:var(--ink-soft);max-width:660px}
+  .sec--navy .lead{color:#c6d2e8}
+
+  .btn{
+    display:inline-block;text-align:center;text-decoration:none;cursor:pointer;
+    font:inherit;font-size:15px;font-weight:600;padding:14px 32px;min-width:200px;
+    border-radius:999px;border:0;transition:transform .15s ease,box-shadow .2s,background .2s,color .2s;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn:active{transform:scale(.98)}
+  .btn--sky{background:var(--sky);color:#fff;box-shadow:0 12px 28px rgba(34,143,205,.32)}
+  .btn--sky:hover{background:var(--sky-deep)}
+  .btn--ghost{background:rgba(255,255,255,.14);color:#fff;border:1.5px solid rgba(255,255,255,.55);backdrop-filter:blur(6px)}
+  .btn--ghost:hover{background:rgba(255,255,255,.24)}
+  .btn--dark{background:var(--ink);color:#fff}
+  .btn--outline{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+  .btn--outline:hover{border-color:var(--sky);color:var(--sky)}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    background:rgba(255,255,255,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--line);transition:box-shadow .25s;
+  }
+  nav.scrolled{box-shadow:0 6px 24px rgba(20,33,58,.07)}
+  .nav-in{max-width:1220px;margin:0 auto;padding:13px 24px;display:flex;align-items:center;gap:32px}
+  .nav-logo img{height:36px;width:auto}
+  .nav-links{display:flex;gap:28px;margin-left:auto;align-items:center}
+  .nav-links a{color:var(--ink);text-decoration:none;font-size:14.5px;font-weight:550;opacity:.82;transition:opacity .15s,color .15s}
+  .nav-links a:hover{opacity:1;color:var(--sky)}
+  .nav-cta{background:var(--sky);color:#fff !important;padding:10px 22px;border-radius:999px;font-weight:600 !important;opacity:1 !important;box-shadow:0 8px 20px rgba(34,143,205,.28)}
+  .nav-cta:hover{background:var(--sky-deep)}
+  .nav-burger{display:none;margin-left:auto;background:none;border:0;cursor:pointer;padding:6px}
+  .nav-burger span{display:block;width:24px;height:2px;background:var(--ink);margin:5px 0;border-radius:2px;transition:.25s}
+  @media(max-width:900px){
+    .nav-links{display:none}
+    .nav-burger{display:block}
+    .nav-links.open{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;
+      background:#fff;border-bottom:1px solid var(--line);padding:8px 0;box-shadow:0 12px 30px rgba(20,33,58,.1)}
+    .nav-links.open a{padding:13px 26px;width:100%;opacity:1;border-bottom:1px solid var(--mist)}
+    .nav-links.open .nav-cta{margin:12px 26px;text-align:center}
+  }
+
+  /* ---------- HERO ---------- */
+  header.hero{
+    position:relative;min-height:100vh;display:flex;align-items:center;color:#fff;
+    background:var(--navy);overflow:hidden;
+  }
+  .hero-bg{position:absolute;inset:0;background:url("assets/hero_nocni_parkoviste.jpg") center 38%/cover no-repeat;
+    transform:scale(1.06);animation:heroZoom 22s ease-in-out infinite alternate}
+  @keyframes heroZoom{from{transform:scale(1.06)}to{transform:scale(1.16)}}
+  .hero-shade{position:absolute;inset:0;background:
+    linear-gradient(120deg,rgba(14,24,48,.9) 0%,rgba(14,24,48,.62) 44%,rgba(14,24,48,.32) 100%)}
+  .hero-in{position:relative;max-width:1220px;margin:0 auto;padding:150px 24px 100px;width:100%}
+  .hero-in .sec-label{color:#7cc4ec}
+  .hero-in h1{max-width:15ch}
+  .hero-swap{color:var(--sky);display:inline-block;position:relative}
+  .hero-in p{font-size:20px;max-width:620px;margin:24px 0 36px;color:#dbe6f5}
+  .hero-in p a{color:#fff;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--sky)}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-stats{display:flex;gap:0;margin-top:72px;border-top:1px solid rgba(255,255,255,.22);max-width:860px;flex-wrap:wrap}
+  .hero-stats div{padding:22px 38px 0 0;margin-right:38px}
+  .hero-stats b{display:block;font-size:28px;font-weight:700;letter-spacing:-.01em}
+  .hero-stats span{font-size:13.5px;color:#b7c6de}
+  .scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);color:#9fb3d4;font-size:12px;
+    letter-spacing:.16em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:8px}
+  .scroll-hint i{width:1px;height:34px;background:linear-gradient(#9fb3d4,transparent);animation:hintPulse 1.8s ease-in-out infinite}
+  @keyframes hintPulse{0%,100%{opacity:.3}50%{opacity:1}}
+  @media(max-width:640px){.scroll-hint{display:none}}
+
+  /* ---------- INTRO / MISE (mobis styl velký text) ---------- */
+  .intro{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+  @media(max-width:920px){.intro{grid-template-columns:1fr;gap:34px}}
+  .intro-copy h2 em{font-style:normal;color:var(--sky)}
+  .intro-copy p{margin:18px 0 26px;color:var(--ink-soft);font-size:17.5px}
+  .intro-pic{border-radius:20px;overflow:hidden;box-shadow:0 30px 70px rgba(20,33,58,.14)}
+  .intro-pic img{width:100%;height:440px;object-fit:cover}
+  @media(max-width:920px){.intro-pic img{height:320px}}
+
+  /* ---------- AUDIENCE (Díky nám budete) ---------- */
+  .aud-head{text-align:center;margin-bottom:14px}
+  .aud-head .sub{font-size:19px;color:var(--ink-soft)}
+  .aud-tabs{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:26px}
+  .aud-tab{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:12px 24px;font-size:15px;font-weight:600;
+    cursor:pointer;color:var(--ink);transition:.18s}
+  .aud-tab:hover{border-color:var(--sky);color:var(--sky)}
+  .aud-tab.active{background:var(--sky);border-color:var(--sky);color:#fff;box-shadow:0 10px 24px rgba(34,143,205,.3)}
+  .aud-panel{max-width:760px;margin:32px auto 0;background:#fff;border:1px solid var(--line);border-radius:18px;
+    padding:30px 34px;box-shadow:0 20px 50px rgba(20,33,58,.07);text-align:center;min-height:132px}
+  .aud-panel h3{font-size:22px;margin-bottom:8px}
+  .aud-panel p{color:var(--ink-soft);font-size:16px;max-width:560px;margin:0 auto}
+
+  /* ---------- BENEFITY ---------- */
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:48px}
+  @media(max-width:980px){.grid4{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.grid4{grid-template-columns:1fr}}
+  .ben{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px 26px;transition:transform .2s,box-shadow .2s}
+  .ben:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(20,33,58,.09)}
+  .ben .ico{
+    width:48px;height:48px;border-radius:12px;background:var(--sky-mist);color:var(--sky);
+    display:flex;align-items:center;justify-content:center;margin-bottom:18px;
+  }
+  .ben .ico svg{width:24px;height:24px}
+  .ben p{font-size:14.5px;color:var(--ink-soft);margin-top:8px}
+
+  /* ---------- SHOWCASE ---------- */
+  .showcase{position:relative;border-radius:22px;overflow:hidden;margin-top:56px;box-shadow:0 30px 70px rgba(20,33,58,.16)}
+  .showcase img{width:100%;height:540px;object-fit:cover}
+  .showcase figcaption{
+    position:absolute;left:0;right:0;bottom:0;padding:30px 34px;color:#fff;font-size:16px;
+    background:linear-gradient(180deg,transparent,rgba(14,24,48,.85));
+  }
+  @media(max-width:700px){.showcase img{height:340px}}
+
+  /* ---------- TRUST STRIP ---------- */
+  .trust{padding:44px 0;background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .trust p{text-align:center;font-size:12.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:26px}
+  .trust-row{display:flex;flex-wrap:wrap;gap:26px 46px;justify-content:center;align-items:center}
+  .trust-chip{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:650;font-size:15px;opacity:.78}
+  .trust-chip svg{width:22px;height:22px;color:var(--sky);flex:none}
+
+  /* ---------- MODELY ---------- */
+  .models{display:grid;grid-template-columns:repeat(3,1fr);gap:46px 32px;margin-top:56px}
+  @media(max-width:1020px){.models{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:640px){.models{grid-template-columns:1fr}}
+  .model{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;text-align:left;transition:transform .25s ease,box-shadow .25s}
+  .model:hover{transform:translateY(-6px);box-shadow:0 26px 56px rgba(20,33,58,.12)}
+  .model .pic{height:220px;overflow:hidden;position:relative;background:var(--mist)}
+  .model .pic img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.3,1)}
+  .model:hover .pic img{transform:scale(1.06)}
+  .model .badge{
+    position:absolute;top:14px;left:14px;background:rgba(14,24,48,.78);color:#fff;
+    font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+    padding:6px 13px;border-radius:999px;backdrop-filter:blur(4px);
+  }
+  .model .badge--sky{background:var(--sky)}
+  .model .body{padding:24px 24px 26px}
+  .model h3{font-size:20px;margin-bottom:5px}
+  .model .sub{font-size:13.5px;color:var(--ink-soft);min-height:38px}
+  .price{margin-top:16px;display:flex;align-items:baseline;gap:8px}
+  .price b{font-size:24px;font-weight:750;color:var(--ink);letter-spacing:-.01em}
+  .price small{font-size:12.5px;color:var(--ink-soft)}
+  .model .cta{display:flex;align-items:center;gap:16px;margin-top:20px}
+  .model .cta .btn{min-width:0;flex:1;padding:12px 20px}
+  .model .more{font-size:13.5px;color:var(--ink-soft);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+  .model .more:hover{color:var(--sky)}
+  .models-note{margin-top:34px;font-size:13.5px;color:var(--ink-soft);max-width:880px}
+
+  /* ---------- SROVNÁNÍ ---------- */
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:48px}
+  @media(max-width:860px){.duo{grid-template-columns:1fr}}
+  .duo .col{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 14px 36px rgba(20,33,58,.06)}
+  .duo .col img{height:230px;width:100%;object-fit:cover}
+  .duo .col .pad{padding:28px}
+  .duo table{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:14px}
+  .duo td{padding:10px 0;border-bottom:1px solid var(--line)}
+  .duo tr:last-child td{border-bottom:0}
+  .duo td:first-child{color:var(--ink-soft);width:44%}
+  .tag{display:inline-block;background:var(--sky-mist);color:var(--sky-deep);font-size:12px;font-weight:700;
+       padding:5px 14px;border-radius:999px;margin-bottom:12px}
+
+  /* ---------- GALERIE ---------- */
+  .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
+  @media(max-width:860px){.gal{grid-template-columns:repeat(2,1fr)}}
+  .gal figure{border-radius:14px;overflow:hidden;position:relative;cursor:pointer}
+  .gal img{width:100%;height:260px;object-fit:cover;transition:transform .4s ease}
+  .gal figure:hover img{transform:scale(1.06)}
+
+  /* ---------- STATS BAND (mobis číselné bloky) ---------- */
+  .band{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:52px;background:var(--line);border-radius:18px;overflow:hidden}
+  @media(max-width:760px){.band{grid-template-columns:repeat(2,1fr)}}
+  .band .cell{background:#fff;padding:34px 26px;text-align:center}
+  .band .cell b{display:block;font-size:34px;font-weight:750;color:var(--sky);letter-spacing:-.02em}
+  .band .cell span{font-size:14px;color:var(--ink-soft);margin-top:6px;display:block}
+
+  /* ---------- FINANCOVÁNÍ CALLOUT ---------- */
+  .fin{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:center;margin-top:52px}
+  @media(max-width:900px){.fin{grid-template-columns:1fr;gap:30px}}
+  .fin-pic{border-radius:20px;overflow:hidden;box-shadow:0 26px 60px rgba(20,33,58,.16)}
+  .fin-pic img{width:100%;height:360px;object-fit:cover}
+  .fin h2 em{font-style:normal;color:var(--sky)}
+  .fin p{color:var(--ink-soft);font-size:17px;margin:16px 0 24px}
+  .fin ul{list-style:none;margin:0 0 26px;display:grid;gap:12px}
+  .fin li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px}
+  .fin li svg{width:22px;height:22px;color:var(--green);flex:none;margin-top:1px}
+
+  /* ---------- PROCES ---------- */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:52px}
+  @media(max-width:980px){.steps{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.steps{grid-template-columns:1fr}}
+  .step{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;overflow:hidden}
+  .step img{height:160px;width:100%;object-fit:cover}
+  .step .pad{padding:22px}
+  .step .num{font-size:12px;font-weight:700;letter-spacing:.16em;color:#7cc4ec;margin-bottom:8px;display:block}
+  .step p{font-size:13.5px;color:#c6d2e8;margin-top:6px}
+
+  /* ---------- OBJEDNÁVKA / FORM prvky (sdílené) ---------- */
+  .f-label{display:block;font-size:13px;font-weight:600;color:var(--ink-soft);margin:16px 0 6px;letter-spacing:.02em}
+  .f-label:first-of-type{margin-top:0}
+  select,input,textarea{
+    width:100%;font:inherit;font-size:15px;color:var(--ink);
+    padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;transition:border .15s;
+  }
+  select:focus,input:focus,textarea:focus{outline:none;border-color:var(--sky);box-shadow:0 0 0 3px var(--sky-mist)}
+  ::placeholder{color:#9aa6bd}
+  textarea{min-height:84px;resize:vertical}
+  .f-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:560px){.f-row{grid-template-columns:1fr}}
+  .qty{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:10px;width:max-content;overflow:hidden}
+  .qty button{width:44px;height:46px;border:0;background:var(--mist);font-size:20px;cursor:pointer;color:var(--ink)}
+  .qty button:hover{background:var(--mist-2)}
+  .qty input{width:64px;border:0;text-align:center;font-weight:700;font-size:16px}
+  .qty input:focus{outline:none;box-shadow:none}
+
+  /* ---------- CHECKOUT (side panel) ---------- */
+  .co-overlay{position:fixed;inset:0;z-index:100;background:rgba(14,24,48,.5);backdrop-filter:blur(6px);
+    display:none;align-items:stretch;justify-content:flex-end}
+  .co-overlay.open{display:flex}
+  .co-panel{background:#fff;width:min(560px,100%);height:100%;overflow-y:auto;
+    box-shadow:-30px 0 80px rgba(0,0,0,.28);animation:coIn .28s ease}
+  @keyframes coIn{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+  .co-head{position:sticky;top:0;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);z-index:2;
+    display:flex;align-items:center;justify-content:space-between;padding:18px 28px;border-bottom:1px solid var(--line)}
+  .co-head b{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+  .co-close{border:0;background:var(--mist);width:36px;height:36px;border-radius:50%;font-size:16px;cursor:pointer;color:var(--ink)}
+  .co-close:hover{background:var(--mist-2)}
+  .co-body{padding:26px 28px 40px}
+  .co-pic{border-radius:14px;overflow:hidden;margin-bottom:22px}
+  .co-pic img{width:100%;height:190px;object-fit:cover}
+  .co-model{font-size:24px;font-weight:750;letter-spacing:-.01em;color:var(--ink)}
+  .co-sub{font-size:14px;color:var(--ink-soft);margin:4px 0 18px}
+  .co-line{display:flex;justify-content:space-between;font-size:14.5px;padding:10px 0;border-bottom:1px solid var(--line)}
+  .co-line span:first-child{color:var(--ink-soft)}
+  .co-line.co-total{font-weight:750;font-size:16px;color:var(--ink);border-bottom:0}
+  .co-qty-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+  .co-qty-row>span{color:var(--ink-soft);font-size:14.5px}
+  .co-sec-title{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--sky);margin:28px 0 12px}
+  .co-deposit{background:var(--sky-mist);border-radius:14px;padding:18px 20px;margin:18px 0 6px}
+  .co-deposit b{display:flex;justify-content:space-between;font-size:17px;color:var(--ink)}
+  .co-deposit p{font-size:12.5px;color:var(--ink-soft);margin-top:6px;line-height:1.5}
+  .pay-btn{width:100%;border:0;border-radius:12px;height:52px;font-size:16.5px;font-weight:650;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;transition:transform .12s,opacity .2s,background .2s}
+  .pay-btn:hover{opacity:.94}
+  .pay-btn:active{transform:scale(.985)}
+  .pay-apple{background:#000;color:#fff;font-size:18px;font-weight:500}
+  .pay-apple .apple-mark{font-size:21px;margin-right:2px;line-height:1}
+  .co-note{font-size:12px;color:var(--ink-soft);margin-top:16px;line-height:1.55}
+  .co-demo-flag{display:inline-block;background:rgba(245,166,35,.16);color:#b9770a;font-size:11px;font-weight:700;
+    letter-spacing:.08em;padding:3px 10px;border-radius:999px;margin-left:8px;vertical-align:middle}
+  .pay-sheet{position:fixed;inset:0;z-index:120;background:rgba(14,24,48,.55);display:none;align-items:flex-end;justify-content:center}
+  .pay-sheet.open{display:flex}
+  .pay-sheet-in{background:#fff;border-radius:20px 20px 0 0;width:min(480px,100%);padding:26px 26px 34px;
+    animation:sheetUp .3s ease;text-align:center}
+  @keyframes sheetUp{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
+  .pay-sheet-in .spin{width:40px;height:40px;border:3.5px solid var(--mist-2);border-top-color:var(--sky);border-radius:50%;
+    margin:18px auto;animation:sp 0.8s linear infinite}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  .pay-ok{width:56px;height:56px;border-radius:50%;background:var(--green);color:#fff;font-size:28px;display:flex;
+    align-items:center;justify-content:center;margin:14px auto}
+  .co-success{text-align:center;padding:30px 8px}
+  .co-success h3{font-size:24px;margin:16px 0 8px}
+  .co-success .ref{font-size:14px;color:var(--ink-soft)}
+  .co-success .ref b{color:var(--ink);letter-spacing:.06em}
+  .pay-divider{display:flex;align-items:center;gap:14px;margin:18px 0 6px;color:var(--ink-soft);font-size:12.5px}
+  .pay-divider:before,.pay-divider:after{content:"";flex:1;height:1px;background:var(--line)}
+  .card-box{background:var(--mist);border:1px solid var(--line);border-radius:14px;padding:16px 18px 18px;margin-top:10px}
+  .cc-wrap{position:relative}
+  .cc-wrap input{padding-right:86px}
+  .cc-brands{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:flex;gap:5px;align-items:center}
+  .pay-main{background:var(--sky);color:#fff;box-shadow:0 10px 26px rgba(34,143,205,.32);margin-top:16px}
+  .pay-main:hover{background:var(--sky-deep)}
+  .pay-main:disabled{opacity:.65;cursor:default}
+
+  /* ---------- FAQ ---------- */
+  .faq{max-width:840px;margin:46px auto 0}
+  details{border-bottom:1px solid var(--line);padding:22px 4px}
+  summary{cursor:pointer;font-size:16.5px;font-weight:650;list-style:none;display:flex;justify-content:space-between;gap:16px}
+  summary::-webkit-details-marker{display:none}
+  summary:after{content:"+";font-size:24px;color:var(--sky);font-weight:300;line-height:1;transition:transform .2s}
+  details[open] summary:after{content:"–"}
+  details p{margin-top:14px;color:var(--ink-soft);font-size:15px;max-width:740px}
+
+  /* ---------- KONTAKT / FOOTER ---------- */
+  .contact-card{
+    background:linear-gradient(135deg,var(--navy) 0%,#1e3566 58%,var(--sky-deep) 130%);
+    color:#fff;border-radius:24px;padding:66px 58px;display:flex;gap:40px;align-items:center;
+    flex-wrap:wrap;justify-content:space-between;box-shadow:0 34px 84px rgba(20,33,58,.3);
+  }
+  .contact-card h2{margin-bottom:10px}
+  .contact-card p{color:#c6d2e8;max-width:540px}
+  footer{background:var(--navy-deep);color:#93a3c2;font-size:13.5px;padding:44px 0}
+  footer .frow{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+  footer img{height:32px;opacity:.95}
+  footer a{color:#c6d2e8;text-decoration:none}
+  footer a:hover{color:#fff}
+  .foot-note{margin-top:22px;font-size:12.5px;color:#6d7fa3;max-width:1000px;line-height:1.6}
+
+  /* reveal on scroll */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    .hero-bg{animation:none}
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="nav-in">
+    <a class="nav-logo" href="#uvod"><img src="assets/logo_zk.svg" alt="ZK Holding"></a>
+    <button class="nav-burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    <div class="nav-links" id="navlinks">
+      <a href="#vyhody">Proč carport</a>
+      <a href="#modely">Modely a ceny</a>
+      <a href="#galerie">Realizace</a>
+      <a href="#proces">Jak to probíhá</a>
+      <a href="#faq">Otázky</a>
+      <a class="nav-cta" href="mailto:zurab.kereselidze5@gmail.com?subject=Poptávka%20—%20solární%20carport">Nezávazná poptávka</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="uvod">
+  <div class="hero-bg"></div>
+  <div class="hero-shade"></div>
+  <div class="hero-in">
+    <span class="sec-label">Solární carporty ZK Holding</span>
+    <h1>Parkujte pod vlastní <span class="hero-swap" id="swap">elektrárnou</span>.</h1>
+    <p>Přístřešek, který chrání auto před sluncem i krupobitím — a jeho střecha přitom
+       vyrábí <a href="#vyhody">elektřinu</a> pro váš dům, firmu nebo wallbox. Od dvou stání po celá parkoviště.</p>
+    <div class="hero-cta">
+      <a class="btn btn--sky" href="#modely">Modely a ceny</a>
+      <a class="btn btn--ghost" href="mailto:zurab.kereselidze5@gmail.com?subject=Poptávka%20—%20solární%20carport">Nezávazná poptávka</a>
+    </div>
+    <div class="hero-stats">
+      <div><b>6,4–9,0 kWp</b><span>výkon na 2–3 stání</span></div>
+      <div><b>až 2,0 kN/m²</b><span>zatížení sněhem</span></div>
+      <div><b>8–12 týdnů</b><span>dodání konstrukce</span></div>
+      <div><b>25 let</b><span>výkonová záruka panelů</span></div>
+    </div>
+  </div>
+  <div class="scroll-hint"><span>scroll</span><i></i></div>
+</header>
+
+<!-- INTRO / MISE -->
+<section class="sec">
+  <div class="wrap">
+    <div class="intro">
+      <div class="intro-copy reveal">
+        <span class="sec-label">Kdo jsme</span>
+        <h2>Stavíme přístřešky, které <em>vydělávají</em>.</h2>
+        <p>V ZK Holding spojujeme poctivé řemeslo s fotovoltaikou. Nedodáváme jen ocel a hliník —
+           dodáváme střechu, která chrání vaše auto a zároveň každý slunečný den vyrábí elektřinu.
+           Od projektu přes zaměření až po montáž řídíme celý proces my.</p>
+        <a class="btn btn--sky" href="#modely">Chci vědět víc</a>
+      </div>
+      <div class="intro-pic reveal">
+        <img src="assets/instalace_firma.jpg" alt="Solární carport u firmy" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AUDIENCE -->
+<section class="sec sec--mist">
+  <div class="wrap">
+    <div class="aud-head">
+      <span class="sec-label">Pro koho stavíme</span>
+      <h2>Díky nám budete energeticky nezávislejší</h2>
+      <p class="sub">Vyberte, co jste zač — ukážeme vám, co carport přinese právě vám.</p>
+    </div>
+    <div class="aud-tabs" id="aud-tabs">
+      <button class="aud-tab active" data-a="dum">Vlastník rodinného domu</button>
+      <button class="aud-tab" data-a="firma">Firma</button>
+      <button class="aud-tab" data-a="byt">Vlastník bytového domu</button>
+      <button class="aud-tab" data-a="obec">Obec</button>
+      <button class="aud-tab" data-a="invest">Investor</button>
+    </div>
+    <div class="aud-panel" id="aud-panel">
+      <h3>Vlastník rodinného domu</h3>
+      <p>Zaparkujete v suchu, ušetříte za elektřinu a nabijete elektromobil z vlastní střechy.
+         Dvě stání pokryjí velkou část roční spotřeby běžné domácnosti.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITY -->
+<section class="sec" id="vyhody">
+  <div class="wrap">
+    <span class="sec-label">Proč solární carport</span>
+    <h2>Střecha, která se splácí sama</h2>
+    <p class="lead">Běžný přístřešek jen stojí. Solární carport pracuje — dvě stání vyrobí ročně
+       zhruba 6&nbsp;MWh elektřiny, tři stání až 9&nbsp;MWh.</p>
+
+    <div class="grid4">
+      <div class="ben reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg></div>
+        <h3>Vyrábí elektřinu</h3>
+        <p>Panely 640 Wp na střeše carportu pokryjí spotřebu domácnosti, kanceláře nebo nabíjení vozu.</p>
+      </div>
+      <div class="ben reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 3.5v5.2c0 5-3.4 8.3-8 9.3-4.6-1-8-4.3-8-9.3V6.5L12 3z"/></svg></div>
+        <h3>Chrání vůz</h3>
+        <p>Stín v létě, žádné škrábání námrazy v zimě, ochrana laku před kroupami a UV zářením.</p>
+      </div>
+      <div class="ben reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2L5 13h5l-1 9 8-11h-5l1-9z"/></svg></div>
+        <h3>Připraven na wallbox</h3>
+        <p>Ideální kombinace s elektromobilem — auto se nabíjí přímo pod panely, ze kterých energie teče.</p>
+      </div>
+      <div class="ben reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20h16M6 20V9l6-4.5L18 9v11M9.5 20v-5h5v5"/></svg></div>
+        <h3>Certifikovaná stavba</h3>
+        <p>Konstrukce CE dle Eurokódu — sníh 1,5 / 2,0 kN/m², vítr do 50 m/s. Statika pro vaši lokalitu.</p>
+      </div>
+    </div>
+
+    <figure class="showcase reveal">
+      <img src="assets/render_ev_nabijeni.jpg" alt="Solární carport s nabíjením elektromobilů" loading="lazy">
+      <figcaption>Carporty rostou s vámi — od dvou stání až po řady s nabíjecími stanicemi pro vozový park.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<div class="trust">
+  <div class="wrap">
+    <p>Na co se u nás můžete spolehnout</p>
+    <div class="trust-row">
+      <span class="trust-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Konstrukce dle Eurokódu (CE)</span>
+      <span class="trust-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3.5v5.2c0 5-3.4 8.3-8 9.3-4.6-1-8-4.3-8-9.3V6.5L12 3z"/></svg>25 let záruka výkonu panelů</span>
+      <span class="trust-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h13l3 4v5h-3M3 7v9h2M9 20a2 2 0 100-4 2 2 0 000 4zM17 20a2 2 0 100-4 2 2 0 000 4z"/></svg>Doprava po celé ČR v ceně</span>
+      <span class="trust-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>Vratná rezervační záloha</span>
+    </div>
+  </div>
+</div>
+
+<!-- MODELY -->
+<section class="sec sec--mist" id="modely">
+  <div class="wrap">
+    <span class="sec-label">Modely a ceny</span>
+    <h2>Vyberte svůj carport</h2>
+    <p class="lead">Pět prověřených sestav skladem u výrobce — a šestá možnost pro všechny,
+       kterým dvě řady stání nestačí.</p>
+
+    <div class="models">
+      <div class="model reveal">
+        <div class="pic"><img src="assets/render_2stani_a.jpg" alt="Hliníkový carport pro 2 auta" loading="lazy"><span class="badge">Hliník · 1,5 kN/m²</span></div>
+        <div class="body">
+          <h3>DUO — 2 stání</h3>
+          <p class="sub">6,40 kWp · 10 × 640 Wp panelů · montáž bez jeřábu</p>
+          <div class="price"><b>130 900 Kč</b><small>bez DPH</small></div>
+          <div class="cta">
+            <a class="btn btn--sky" href="javascript:void(0)" onclick="openCheckout('duo-al')">Objednat</a>
+            <a class="more" href="#srovnani">Specifikace</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="model reveal">
+        <div class="pic"><img src="assets/render_2stani_c.jpg" alt="Hliníkový carport pro 3 auta" loading="lazy"><span class="badge">Hliník · 1,5 kN/m²</span></div>
+        <div class="body">
+          <h3>TRIO — 3 stání</h3>
+          <p class="sub">8,96 kWp · 14 × 640 Wp panelů · montáž bez jeřábu</p>
+          <div class="price"><b>157 900 Kč</b><small>bez DPH</small></div>
+          <div class="cta">
+            <a class="btn btn--sky" href="javascript:void(0)" onclick="openCheckout('trio-al')">Objednat</a>
+            <a class="more" href="#srovnani">Specifikace</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="model reveal">
+        <div class="pic"><img src="assets/render_2stani_b.jpg" alt="Ocelový carport pro 2 auta" loading="lazy"><span class="badge badge--sky">Ocel · 2,0 kN/m²</span></div>
+        <div class="body">
+          <h3>DUO Steel — 2 stání</h3>
+          <p class="sub">6,40 kWp · 10 × 640 Wp panelů · sníh 2,0 kN/m²</p>
+          <div class="price"><b>146 900 Kč</b><small>bez DPH</small></div>
+          <div class="cta">
+            <a class="btn btn--sky" href="javascript:void(0)" onclick="openCheckout('duo-st')">Objednat</a>
+            <a class="more" href="#srovnani">Specifikace</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="model reveal">
+        <div class="pic"><img src="assets/render_2stani_d.jpg" alt="Ocelový carport pro 2 auta za sebou" loading="lazy"><span class="badge badge--sky">Ocel · 2,0 kN/m²</span></div>
+        <div class="body">
+          <h3>DUO Steel Podél — 2 stání</h3>
+          <p class="sub">6,40 kWp · 2 stání za sebou (10 m) · sníh 2,0 kN/m²</p>
+          <div class="price"><b>146 900 Kč</b><small>bez DPH</small></div>
+          <div class="cta">
+            <a class="btn btn--sky" href="javascript:void(0)" onclick="openCheckout('duo-st-p')">Objednat</a>
+            <a class="more" href="#srovnani">Specifikace</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="model reveal">
+        <div class="pic"><img src="assets/render_ocel_rada.jpg" alt="Ocelový carport pro 3 auta" loading="lazy"><span class="badge badge--sky">Ocel · 2,0 kN/m²</span></div>
+        <div class="body">
+          <h3>TRIO Steel — 3 stání</h3>
+          <p class="sub">8,96 kWp · 14 × 640 Wp panelů · sníh 2,0 kN/m²</p>
+          <div class="price"><b>200 900 Kč</b><small>bez DPH</small></div>
+          <div class="cta">
+            <a class="btn btn--sky" href="javascript:void(0)" onclick="openCheckout('trio-st')">Objednat</a>
+            <a class="more" href="#srovnani">Specifikace</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="model reveal">
+        <div class="pic"><img src="assets/aerial_velke_parkoviste.jpg" alt="Velké solární parkoviště" loading="lazy"><span class="badge" style="background:var(--green)">Firmy &amp; obce</span></div>
+        <div class="body">
+          <h3>Parkoviště na míru</h3>
+          <p class="sub">Desítky až stovky stání · nabíjecí huby · financování i formou PPA</p>
+          <div class="price"><b>individuálně</b><small>dle projektu</small></div>
+          <div class="cta">
+            <a class="btn btn--outline" href="mailto:zurab.kereselidze5@gmail.com?subject=Poptávka%20—%20solární%20parkoviště">Konzultace</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="models-note">Cena zahrnuje kompletní konstrukci, fotovoltaické panely a dopravu do ČR.
+       Základy, montáž a elektroinstalaci naceníme přesně podle vaší lokality — obvykle do 48 hodin od zaměření.
+       Ceny bez DPH.</p>
+  </div>
+</section>
+
+<!-- SROVNÁNÍ -->
+<section class="sec" id="srovnani">
+  <div class="wrap">
+    <span class="sec-label">Hliník, nebo ocel?</span>
+    <h2>Dvě konstrukční řady</h2>
+    <div class="duo">
+      <div class="col reveal">
+        <img src="assets/instalace_hlinik_real.jpg" alt="Hliníkový carport — reálná instalace" loading="lazy">
+        <div class="pad">
+          <span class="tag">Hliníková řada</span>
+          <h3>Lehká a rychlá</h3>
+          <table>
+            <tr><td>Materiál</td><td>slitina AL6005-T5, nerez spoje</td></tr>
+            <tr><td>Zatížení sněhem</td><td>1,5 kN/m² (nížiny a města)</td></tr>
+            <tr><td>Montáž</td><td>bez jeřábu, ~2 týdny</td></tr>
+            <tr><td>Vhodné pro</td><td>rodinné domy, menší firmy</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="col reveal">
+        <img src="assets/instalace_firma.jpg" alt="Ocelový carport u firmy" loading="lazy">
+        <div class="pad">
+          <span class="tag">Ocelová řada</span>
+          <h3>Robustní do každého počasí</h3>
+          <table>
+            <tr><td>Materiál</td><td>žárově zinkovaná ocel</td></tr>
+            <tr><td>Zatížení sněhem</td><td>2,0 kN/m² (podhorské oblasti)</td></tr>
+            <tr><td>Montáž</td><td>s autojeřábem, 2–3 týdny</td></tr>
+            <tr><td>Vhodné pro</td><td>firmy, parkoviště, vyšší sníh</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIE + STATS -->
+<section class="sec sec--mist" id="galerie">
+  <div class="wrap">
+    <span class="sec-label">Realizace</span>
+    <h2>Carporty v akci</h2>
+    <div class="gal">
+      <figure class="reveal"><img src="assets/instalace_areal.jpg" alt="Solární carporty ve firemním areálu" loading="lazy"></figure>
+      <figure class="reveal"><img src="assets/instalace_zelen.jpg" alt="Řady carportů v zeleni" loading="lazy"></figure>
+      <figure class="reveal"><img src="assets/instalace_strecha.jpg" alt="Carport na střešním parkovišti" loading="lazy"></figure>
+      <figure class="reveal"><img src="assets/instalace_detail_vzpera.jpg" alt="Detail vzpěry carportu" loading="lazy"></figure>
+      <figure class="reveal"><img src="assets/render_2stani_d.jpg" alt="Carport pro dodávku a osobní vůz" loading="lazy"></figure>
+      <figure class="reveal"><img src="assets/aerial_velke_parkoviste.jpg" alt="Letecký pohled na solární parkoviště" loading="lazy"></figure>
+    </div>
+
+    <div class="band reveal">
+      <div class="cell"><b>6 MWh</b><span>roční výroba ze 2 stání</span></div>
+      <div class="cell"><b>~30 000 km</b><span>dojezd EV z jedné střechy</span></div>
+      <div class="cell"><b>48 h</b><span>od zaměření k nabídce</span></div>
+      <div class="cell"><b>0 Kč</b><span>záloha předem před smlouvou</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FINANCOVÁNÍ / A DO Z -->
+<section class="sec">
+  <div class="wrap">
+    <div class="fin">
+      <div class="fin-pic reveal">
+        <img src="assets/render_ev_nabijeni.jpg" alt="Carport s nabíjením a fotovoltaikou" loading="lazy">
+      </div>
+      <div class="fin-copy reveal">
+        <span class="sec-label">Projekt od A do Z</span>
+        <h2>Vy vyberete místo. <em>Zbytek zařídíme.</em></h2>
+        <p>Nemusíte řešit statika, výkresy ani koordinaci firem. Provedeme vás od první nabídky
+           až po předání hotového carportu s panely.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>Nevybíráme žádné zálohy předem</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>Realizujeme projekt od návrhu po montáž</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>Bezplatná konzultace a nacenění pro vaši lokalitu</li>
+        </ul>
+        <a class="btn btn--sky" href="mailto:zurab.kereselidze5@gmail.com?subject=Poptávka%20—%20solární%20carport">Chci nezávaznou nabídku</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCES -->
+<section class="sec sec--navy" id="proces">
+  <div class="wrap">
+    <span class="sec-label" style="color:#7cc4ec">Jak to probíhá</span>
+    <h2>Od poptávky k vlastní elektřině</h2>
+    <p class="lead">Celý proces řídíme my — vy jen vyberete místo.</p>
+    <div class="steps">
+      <div class="step">
+        <img src="assets/render_2stani_a.jpg" alt="Návrh carportu" loading="lazy">
+        <div class="pad"><span class="num">KROK 1</span><h3>Návrh a nabídka</h3>
+        <p>Vyberete model, my prověříme sněhovou oblast a připravíme závaznou nabídku.</p></div>
+      </div>
+      <div class="step">
+        <img src="assets/proces_zamereni.jpg" alt="Geodetické zaměření" loading="lazy">
+        <div class="pad"><span class="num">KROK 2</span><h3>Zaměření a statika</h3>
+        <p>Zaměříme pozemek totální stanicí a doladíme kotvení podle podloží.</p></div>
+      </div>
+      <div class="step">
+        <img src="assets/proces_zaklady.jpg" alt="Betonové základy" loading="lazy">
+        <div class="pad"><span class="num">KROK 3</span><h3>Základy</h3>
+        <p>Betonové základy s kotvami na milimetr přesně. Pak necháme beton vyzrát.</p></div>
+      </div>
+      <div class="step">
+        <img src="assets/instalace_detail_vzpera.jpg" alt="Montáž konstrukce" loading="lazy">
+        <div class="pad"><span class="num">KROK 4</span><h3>Montáž a předání</h3>
+        <p>Konstrukce, panely, kontrola momentů — a carport je váš. Elektro dle dohody.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" id="faq">
+  <div class="wrap">
+    <span class="sec-label">Časté otázky</span>
+    <h2>Na co se ptáte</h2>
+    <div class="faq">
+      <details>
+        <summary>Potřebuji stavební povolení?</summary>
+        <p>U menších carportů zpravidla stačí územní souhlas, záleží ale na obci a umístění na pozemku.
+        S vyřízením pomůžeme — podklady ke stavbě (výkresy, statika) dodáváme standardně.</p>
+      </details>
+      <details>
+        <summary>Co všechno je v ceně?</summary>
+        <p>Kompletní konstrukce, fotovoltaické panely 640 Wp a doprava do ČR. Základy a montáž nacením
+        přesně podle lokality; elektroinstalaci (měnič, kabeláž, případně wallbox nebo baterii) navrhneme
+        podle vaší spotřeby.</p>
+      </details>
+      <details>
+        <summary>Unese konstrukce sníh v horách?</summary>
+        <p>Hliníková řada je stavěná na 1,5 kN/m², ocelová na 2,0 kN/m². Podle sněhové mapy ČSN doporučíme
+        správnou řadu pro vaši obec — v nížinách stačí hliník, v podhůří sáhněte po oceli.</p>
+      </details>
+      <details>
+        <summary>Jak dlouho trvá dodání a stavba?</summary>
+        <p>Konstrukce s panely dorazí typicky za 8–12 týdnů od objednávky. Samotná stavba včetně základů
+        a technologické pauzy na vyzrání betonu zabere zhruba 2–3 týdny.</p>
+      </details>
+      <details>
+        <summary>Můžu z carportu nabíjet elektromobil?</summary>
+        <p>Ano — je to nejčastější kombinace. Dvě stání vyrobí ročně zhruba 6 MWh, což odpovídá asi
+        30 000 km jízdy elektromobilem. Wallbox umístíme přímo na sloupek konstrukce.</p>
+      </details>
+      <details>
+        <summary>Co údržba?</summary>
+        <p>Prakticky bezúdržbové. Panely v našem sklonu omývá déšť, konstrukce je z nerezu, hliníku
+        nebo žárově zinkované oceli. Doporučujeme jen vizuální kontrolu po extrémním počasí.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- KONTAKT -->
+<section class="sec sec--mist" id="kontakt">
+  <div class="wrap">
+    <div class="contact-card reveal">
+      <div>
+        <h2>Pojďme na váš carport</h2>
+        <p>Napište nám, kolik aut chcete zaparkovat pod panely, a do 48 hodin se ozveme
+           s návrhem a cenou pro vaši lokalitu.</p>
+      </div>
+      <a class="btn btn--sky" style="min-width:260px" href="mailto:zurab.kereselidze5@gmail.com?subject=Poptávka%20—%20solární%20carport">zurab.kereselidze5@gmail.com</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="frow">
+      <img src="assets/logo_zk_inverzni.svg" alt="ZK Holding">
+      <div>ZK Holding s.r.o. · Palackého třída 193/64, 612 00 Brno · IČO 19567294</div>
+      <div><a href="mailto:zurab.kereselidze5@gmail.com">zurab.kereselidze5@gmail.com</a></div>
+    </div>
+    <div class="foot-note">
+      Uvedené ceny jsou orientační, bez DPH, a zahrnují dodávku carportu (konstrukce + fotovoltaické panely)
+      včetně dopravy do ČR. Základy, montáž, elektroinstalace a případné poplatky se stanovují dle konkrétní
+      lokality a projektu. Prodávajícím a smluvním partnerem je ZK Holding s.r.o. jako distributor; montáž zajišťují certifikovaní partneři. Fotografie a vizualizace jsou ilustrační. Interní náhled webu — demo pro schválení, není veřejná nabídka. © 2026 ZK Holding s.r.o.
+    </div>
+  </div>
+</footer>
+
+<!-- ===== CHECKOUT MODAL ===== -->
+<div class="co-overlay" id="checkout" role="dialog" aria-modal="true">
+  <div class="co-panel">
+    <div class="co-head">
+      <b>Objednávka<span class="co-demo-flag">DEMO</span></b>
+      <button class="co-close" onclick="closeCheckout()" aria-label="Zavřít">✕</button>
+    </div>
+    <div class="co-body" id="co-step-order">
+      <div class="co-pic"><img id="co-img" src="assets/render_2stani_a.jpg" alt=""></div>
+      <div class="co-model" id="co-name">—</div>
+      <div class="co-sub" id="co-specs">—</div>
+
+      <div class="co-qty-row"><span>Počet kusů</span>
+        <div class="qty"><button type="button" onclick="coQty(-1)">−</button><input id="co-qty" type="number" min="1" max="20" value="1" readonly><button type="button" onclick="coQty(1)">+</button></div>
+      </div>
+      <div class="co-line"><span>Cena za kus (dodávka vč. dopravy)</span><span id="co-unit">—</span></div>
+      <div class="co-line co-total"><span>Cena celkem (bez DPH)</span><span id="co-total">—</span></div>
+
+      <div class="co-sec-title">Kontakt</div>
+      <div class="f-row">
+        <div><label class="f-label" for="co-cname">Jméno / firma</label><input id="co-cname" type="text" placeholder="Jan Novák"></div>
+        <div><label class="f-label" for="co-cphone">Telefon</label><input id="co-cphone" type="tel" placeholder="+420 …"></div>
+      </div>
+      <div class="f-row">
+        <div><label class="f-label" for="co-cmail">E-mail</label><input id="co-cmail" type="email" placeholder="jan@email.cz"></div>
+        <div><label class="f-label" for="co-cplace">Místo instalace</label><input id="co-cplace" type="text" placeholder="Brno"></div>
+      </div>
+
+      <div class="co-deposit">
+        <b><span>Rezervační záloha</span><span id="co-deposit-sum">5 000 Kč</span></b>
+        <p>Záloha rezervuje výrobu a odečítá se z konečné ceny. Do podpisu smlouvy je plně vratná.
+           Zbytek platíte až po potvrzení objednávky a smlouvě.</p>
+      </div>
+
+      <div class="co-sec-title">Platba</div>
+      <button class="pay-btn pay-apple" onclick="payApple()"><span class="apple-mark">&#63743;</span> Pay</button>
+      <div class="pay-divider"><span>nebo platba kartou</span></div>
+      <div class="card-box">
+        <label class="f-label">Číslo karty</label>
+        <div class="cc-wrap">
+          <input id="cc-num" inputmode="numeric" autocomplete="cc-number" placeholder="1234 5678 9012 3456" maxlength="19">
+          <span class="cc-brands"><svg width="34" height="22" viewBox="0 0 34 22"><rect width="34" height="22" rx="3" fill="#1A1F71"/><text x="17" y="15" text-anchor="middle" font-size="9" font-weight="700" fill="#fff" font-family="Arial">VISA</text></svg><svg width="34" height="22" viewBox="0 0 34 22"><rect width="34" height="22" rx="3" fill="#f4f5f7"/><circle cx="14" cy="11" r="6.5" fill="#EB001B"/><circle cx="21" cy="11" r="6.5" fill="#F79E1B" fill-opacity=".85"/></svg></span>
+        </div>
+        <div class="f-row">
+          <div><label class="f-label">Platnost</label><input id="cc-exp" placeholder="MM/RR" maxlength="5"></div>
+          <div><label class="f-label">CVC</label><input id="cc-cvc" inputmode="numeric" placeholder="123" maxlength="4"></div>
+        </div>
+        <label class="f-label">Jméno na kartě</label>
+        <input id="cc-name" placeholder="JAN NOVAK" style="text-transform:uppercase">
+      </div>
+      <button class="pay-btn pay-main" id="pay-card-btn" onclick="payCard()">Zaplatit a rezervovat&nbsp;·&nbsp;<span id="pay-sum">5 000 Kč</span></button>
+      <p class="co-note">🔒 Zabezpečená platba · Záloha se odečítá z konečné ceny a do podpisu smlouvy je plně vratná.</p>
+    </div>
+
+    <div class="co-body co-success" id="co-step-success" style="display:none">
+      <div class="pay-ok">✓</div>
+      <h3>Rezervace přijata</h3>
+      <p class="ref">Číslo objednávky <b id="co-ref">—</b></p>
+      <p style="font-size:14.5px;color:var(--ink-soft);margin:14px 0 24px">
+        Děkujeme! Do 48 hodin se ozveme s potvrzením, termínem a smlouvou.
+        Dokončete prosím kliknutím níže — otevře se e-mail se souhrnem objednávky.</p>
+      <a class="btn btn--sky" style="width:100%;min-width:0" id="co-mail-link" href="#">Odeslat souhrn objednávky</a>
+      <span class="co-alt" onclick="closeCheckout()" style="display:block;text-align:center;font-size:13.5px;color:var(--ink-soft);margin-top:16px;text-decoration:underline;cursor:pointer">Zavřít</span>
+    </div>
+  </div>
+</div>
+
+<!-- demo platební sheet -->
+<div class="pay-sheet" id="pay-sheet">
+  <div class="pay-sheet-in">
+    <b id="ps-title" style="font-size:16px">Apple Pay</b>
+    <div class="spin" id="ps-spin"></div>
+    <div id="ps-msg" style="font-size:14px;color:var(--ink-soft)">Potvrzování platby…</div>
+  </div>
+</div>
+
+<script>
+const MODELS = {
+  "duo-al":  {name:"DUO — 2 stání (hliník, 6,40 kWp)",                 price:130900},
+  "trio-al": {name:"TRIO — 3 stání (hliník, 8,96 kWp)",                price:157900},
+  "duo-st":  {name:"DUO Steel — 2 stání vedle sebe (ocel, 6,40 kWp)",  price:146900},
+  "duo-st-p":{name:"DUO Steel Podél — 2 stání za sebou (ocel, 6,40 kWp)", price:146900},
+  "trio-st": {name:"TRIO Steel — 3 stání (ocel, 8,96 kWp)",            price:200900},
+};
+const DEPOSIT = 5000;
+const CO_IMG = {
+  "duo-al":"assets/render_2stani_a.jpg","trio-al":"assets/render_2stani_c.jpg",
+  "duo-st":"assets/render_2stani_b.jpg","duo-st-p":"assets/render_2stani_d.jpg","trio-st":"assets/render_ocel_rada.jpg"
+};
+const CO_SPECS = {
+  "duo-al":"2 stání vedle sebe · hliník · 10 × 640 Wp · 6,40 kWp",
+  "trio-al":"3 stání vedle sebe · hliník · 14 × 640 Wp · 8,96 kWp",
+  "duo-st":"2 stání vedle sebe · ocel · 10 × 640 Wp · 6,40 kWp",
+  "duo-st-p":"2 stání za sebou · ocel · 10 × 640 Wp · 6,40 kWp",
+  "trio-st":"3 stání vedle sebe · ocel · 14 × 640 Wp · 8,96 kWp"
+};
+const kc = n => n.toLocaleString("cs-CZ") + " Kč";
+const $ = id => document.getElementById(id);
+let coModel = "duo-al";
+
+function openCheckout(id){
+  coModel = id;
+  $("co-qty").value = 1;
+  $("co-step-order").style.display = "";
+  $("co-step-success").style.display = "none";
+  coRefresh();
+  $("checkout").classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+function closeCheckout(){
+  $("checkout").classList.remove("open");
+  document.body.style.overflow = "";
+}
+function coQty(d){
+  $("co-qty").value = Math.min(20, Math.max(1, (parseInt($("co-qty").value,10)||1) + d));
+  coRefresh();
+}
+function coRefresh(){
+  const m = MODELS[coModel], q = parseInt($("co-qty").value,10)||1;
+  $("co-img").src = CO_IMG[coModel];
+  $("co-name").textContent = m.name.split(" (")[0];
+  $("co-specs").textContent = CO_SPECS[coModel];
+  $("co-unit").textContent = kc(m.price);
+  $("co-total").textContent = kc(m.price*q);
+  $("co-deposit-sum").textContent = kc(DEPOSIT*q);
+  $("pay-sum").textContent = kc(DEPOSIT*q);
+}
+function coValid(){
+  if(!$("co-cname").value || (!$("co-cphone").value && !$("co-cmail").value)){
+    alert("Vyplňte prosím jméno a telefon nebo e-mail."); return false;
+  }
+  return true;
+}
+function coRefId(){
+  const t = new Date();
+  return "RZK-" + t.getFullYear().toString().slice(2) + String(t.getMonth()+1).padStart(2,"0")
+       + String(t.getDate()).padStart(2,"0") + "-" + Math.floor(1000+Math.random()*9000);
+}
+function payApple(){
+  if(!coValid()) return;
+  $("ps-title").textContent = "Apple Pay";
+  $("pay-sheet").classList.add("open");
+  $("ps-spin").style.display = "";
+  $("ps-msg").textContent = "Potvrzování platby…";
+  setTimeout(() => {
+    $("ps-msg").textContent = "Hotovo ✓";
+    $("ps-spin").style.display = "none";
+    setTimeout(() => { $("pay-sheet").classList.remove("open"); coSuccess("Apple Pay"); }, 600);
+  }, 1500);
+}
+function payCard(){
+  if(!coValid()) return;
+  if(!$("cc-num").value || !$("cc-exp").value || !$("cc-cvc").value){
+    alert("Vyplňte prosím údaje karty."); return;
+  }
+  const b = $("pay-card-btn");
+  b.disabled = true; b.textContent = "Zpracování platby…";
+  setTimeout(() => {
+    b.disabled = false;
+    b.innerHTML = 'Zaplatit a rezervovat&nbsp;·&nbsp;<span id="pay-sum">' + kc(DEPOSIT*(parseInt($("co-qty").value,10)||1)) + '</span>';
+    coSuccess("kartou");
+  }, 1500);
+}
+function coSuccess(method){
+  const ref = coRefId();
+  const m = MODELS[coModel], q = parseInt($("co-qty").value,10)||1;
+  $("co-ref").textContent = ref;
+  $("co-step-order").style.display = "none";
+  $("co-step-success").style.display = "";
+  const body =
+"Dobrý den,\n\nzávazně objednávám solární carport:\n" +
+"• Číslo objednávky: " + ref + "\n" +
+"• Model: " + m.name + "\n" +
+"• Počet kusů: " + q + "\n" +
+"• Cena: " + kc(m.price*q) + " bez DPH (dodávka vč. dopravy do ČR)\n" +
+"• Rezervační záloha: " + kc(DEPOSIT*q) + " (" + method + ")\n" +
+"\nKontakt:\n" +
+"• Jméno / firma: " + $("co-cname").value + "\n" +
+"• Telefon: " + ($("co-cphone").value||"-") + "\n" +
+"• E-mail: " + ($("co-cmail").value||"-") + "\n" +
+"• Místo instalace: " + ($("co-cplace").value||"-") + "\n" +
+"\n(Objednávka z webu Solární carporty ZK Holding — náhledová verze, platba nebyla stržena)";
+  $("co-mail-link").href = "mailto:zurab.kereselidze5@gmail.com"
+    + "?subject=" + encodeURIComponent("OBJEDNÁVKA " + ref + " — carport " + m.name.split(" (")[0] + " (" + q + " ks)")
+    + "&body=" + encodeURIComponent(body);
+}
+/* formátování karty */
+document.addEventListener("input", e => {
+  if(e.target.id === "cc-num"){
+    e.target.value = e.target.value.replace(/\D/g,"").slice(0,16).replace(/(.{4})/g,"$1 ").trim();
+  }
+  if(e.target.id === "cc-exp"){
+    let v = e.target.value.replace(/\D/g,"").slice(0,4);
+    e.target.value = v.length > 2 ? v.slice(0,2) + "/" + v.slice(2) : v;
+  }
+  if(e.target.id === "cc-cvc"){
+    e.target.value = e.target.value.replace(/\D/g,"").slice(0,4);
+  }
+});
+$("checkout").addEventListener("click", e => { if(e.target.id === "checkout") closeCheckout(); });
+document.addEventListener("keydown", e => { if(e.key === "Escape") closeCheckout(); });
+
+/* ---------- mobis-style interakce ---------- */
+// nav shadow
+const navEl = $("nav");
+window.addEventListener("scroll", () => navEl.classList.toggle("scrolled", window.scrollY > 10), {passive:true});
+
+// burger
+$("burger").addEventListener("click", () => $("navlinks").classList.toggle("open"));
+$("navlinks").querySelectorAll("a").forEach(a => a.addEventListener("click", () => $("navlinks").classList.remove("open")));
+
+// hero word swap
+const WORDS = ["elektrárnou","střechou","úsporou","budoucností"];
+let wi = 0;
+const swapEl = $("swap");
+setInterval(() => {
+  wi = (wi + 1) % WORDS.length;
+  swapEl.style.transition = "opacity .3s, transform .3s";
+  swapEl.style.opacity = "0"; swapEl.style.transform = "translateY(-6px)";
+  setTimeout(() => {
+    swapEl.textContent = WORDS[wi];
+    swapEl.style.opacity = "1"; swapEl.style.transform = "none";
+  }, 300);
+}, 2600);
+
+// audience selector
+const AUD = {
+  dum:  {t:"Vlastník rodinného domu", p:"Zaparkujete v suchu, ušetříte za elektřinu a nabijete elektromobil z vlastní střechy. Dvě stání pokryjí velkou část roční spotřeby běžné domácnosti."},
+  firma:{t:"Firma", p:"Zaměstnanci parkují ve stínu, vy snížíte účty za energie a získáte viditelný symbol udržitelnosti. Řady carportů rostou s vaším parkovištěm."},
+  byt:  {t:"Vlastník bytového domu", p:"Společná parkovací stání proměníte ve zdroj energie pro dům i sdílené nabíjení. Ideální doplněk k rekonstrukci nebo revitalizaci."},
+  obec: {t:"Obec", p:"Zastřešíte veřejné parkoviště, přidáte nabíjecí stanice a získáte energii pro obecní budovy. Vhodné i pro dotační projekty."},
+  invest:{t:"Investor", p:"Solární parkoviště jako aktivum s předvídatelným výnosem — i formou PPA. Naceníme projekt na míru vaší lokalitě a návratnosti."}
+};
+const audPanel = $("aud-panel");
+$("aud-tabs").addEventListener("click", e => {
+  const b = e.target.closest(".aud-tab"); if(!b) return;
+  document.querySelectorAll(".aud-tab").forEach(x => x.classList.remove("active"));
+  b.classList.add("active");
+  const d = AUD[b.dataset.a];
+  audPanel.style.opacity = "0";
+  setTimeout(() => {
+    audPanel.innerHTML = "<h3>" + d.t + "</h3><p>" + d.p + "</p>";
+    audPanel.style.transition = "opacity .25s"; audPanel.style.opacity = "1";
+  }, 150);
+});
+
+// reveal on scroll
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(en => { if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
+}, {threshold:.12});
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
+</body>
+</html>
